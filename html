@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Percentage Calculator ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff0f7b 0%, #f89b29 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff0f7b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .photos-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .photo-box {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .photo-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .photo-upload-area {
+            width: 200px;
+            height: 250px;
+            border: 3px dashed #ff0f7b;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            background: #fafafa;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-upload-area:hover {
+            background: #fff0f5;
+            transform: scale(1.02);
+        }
+
+        .photo-upload-area input {
+            display: none;
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+        }
+
+        .upload-placeholder {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+
+        .upload-placeholder span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff0f7b 0%, #f89b29 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 15, 123, 0.4);
+        }
+
+        .calculate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .percentage {
+            font-size: 5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff0f7b 0%, #f89b29 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            color: #333;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .hearts {
+            font-size: 3rem;
+            margin-top: 15px;
+        }
+
+        .reset-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff0f7b;
+            color: #ff0f7b;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #ff0f7b;
+            color: white;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .percentage {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❤️ Love Calculator ❤️</h1>
+        <p class="subtitle">Do pyaar ke logon ki photos upload karein aur apna love percentage check karein!</p>
+
+        <div class="photos-container">
+            <div class="photo-box">
+                <h3>Boy ❤️</h3>
+                <div class="photo-upload-area" onclick="document.getElementById('photo1').click()">
+                    <input type="file" id="photo1" accept="image/*" onchange="previewImage(this, 'preview1')">
+                    <div class="upload-placeholder" id="placeholder1">
+                        <span>📷</span>
+                        <p>Photo upload karein</p>
+                    </div>
+                    <img id="preview1" class="photo-preview" style="display: none;">
+                </div>
+            </div>
+
+            <div class="photo-box">
+                <h3>Girl ❤️</h3>
+                <div class="photo-upload-area" onclick="document.getElementById('photo2').click()">
+                    <input type="file" id="photo2" accept="image/*" onchange="previewImage(this, 'preview2')">
+                    <div class="upload-placeholder" id="placeholder2">
+                        <span>📷</span>
+                        <p>Photo upload karein</p>
+                    </div>
+                    <img id="preview2" class="photo-preview" style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <button class="calculate-btn" onclick="calculateLove()" id="calculateBtn" disabled>
+            ❤️ Calculate Love ❤️
+        </button>
+
+        <div class="result-container" id="resultContainer">
+            <div class="percentage" id="percentage">0%</div>
+            <div class="hearts" id="hearts">❤️❤️❤️</div>
+            <p class="result-message" id="resultMessage"></p>
+            <button class="reset-btn" onclick="resetCalculator()">Naya try karein 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let photo1Loaded = false;
+        let photo2Loaded = false;
+
+        function previewImage(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById(previewId);
+                    const placeholder = document.getElementById(previewId === 'preview1' ? 'placeholder1' : 'placeholder2');
+                    
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    
+                    if (previewId === 'preview1') {
+                        photo1Loaded = true;
+                    } else {
+                        photo2Loaded = true;
+                    }
+                    
+                    checkBothPhotos();
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function checkBothPhotos() {
+            const btn = document.getElementById('calculateBtn');
+            if (photo1Loaded && photo2Loaded) {
+                btn.disabled = false;
+            } else {
+                btn.disabled = true;
+            }
+        }
+
+        function calculateLove() {
+            // Date se unique seed generate karenge
+            const now = new Date();
+            const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+            
+            // Pseudo-random percentage (hamesha same date ke liye same result)
+            const random = Math.sin(seed) * 10000;
+            const percentage = Math.abs(Math.round(random)) % 101;
+            
+            // Ensure minimum 50% (kyunki sabme pyar hota hai! 😄)
+            const finalPercentage = Math.max(percentage, 50);
+            
+            displayResult(finalPercentage);
+        }
+
+        function displayResult(percentage) {
+            const resultContainer = document.getElementById('resultContainer');
+            const percentageEl = document.getElementById('percentage');
+            const heartsEl = document.getElementById('hearts');
+            const messageEl = document.getElementById('resultMessage');
+            
+            // Animate percentage counting
+            let current = 0;
+            const duration = 2000;
+            const increment = percentage / (duration / 20);
+            
+            const interval = setInterval(() => {
+                current += increment;
+                if (current >= percentage) {
+                    current = percentage;
+                    clearInterval(interval);
+                }
+                percentageEl.textContent = Math.round(current) + '%';
+            }, 20);
+            
+            // Set hearts based on percentage
+            if (percentage >= 90) {
+                heartsEl.textContent = '❤️❤️❤️❤️❤️';
+            } else if (percentage >= 70) {
+                heartsEl.textContent = '❤️❤️❤️❤️';
+            } else if (percentage >= 50) {
+                heartsEl.textContent = '❤️❤️❤️';
+            } else {
+                heartsEl.textContent = '❤️❤️';
+            }
+            
+            // Set message
+            const messages = {
+                perfect: [
+                    "Wah! Perfect match! Aap dono ke beech ka pyar sabse special hai! 💕",
+                    "Kya baat hai! Aap dono ka rishta khuda ne banaya hai! ❤️",
+                    "Wah! Aap log perfect couple ho! Pyaar pure dil se! 💖"
+                ],
+                high: [
+                    "Bahut badhiya! Aap dono ka pyar bahut gehra hai! ❤️",
+                    "Great match! Aap log ek dusre ke liye born ho! 💕",
+                    "Kya amazing couple! Pyaar hamesha rahe! 💖"
+                ],
+                medium: [
+                    "Theek hai! Thora aur try karo, pyar badhega! ❤️",
+                    "Achha connection hai! Jaldi involve ho jao! 💕",
+                    "Sab theek hai! Pyaar mein kami nahi hai! 💖"
+                ],
+                low: [
+                    "Mushkil hai, but pyar possible hai! ❤️",
+                    "Try karo, kuch na kuch toh hai! 💕",
+                    "Doubt hai, but hope rakho! 💖"
+                ]
+            };
+            
+            let category, messageSet;
+            if (percentage >= 90) {
+                category = 'perfect';
+            } else if (percentage >= 70) {
+                category = 'high';
+            } else if (percentage >= 50) {
+                category = 'medium';
+            } else {
+                category = 'low';
+            }
+            
+            messageSet = messages[category];
+            const randomMessage = messageSet[Math.floor(Math.random() * messageSet.length)];
+            messageEl.textContent = randomMessage;
+            
+            resultContainer.style.display = 'block';
+            
+            // Scroll to result
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetCalculator() {
+            // Reset form
+            document.getElementById('photo1').value = '';
+            document.getElementById('photo2').value = '';
+            
+            document.getElementById('preview1').style.display = 'none';
+            document.getElementById('preview2').style.display = 'none';
+            
+            document.getElementById('placeholder1').style.display = 'block';
+            document.getElementById('placeholder2').style.display = 'block';
+            
+            document.getElementById('resultContainer').style.display = 'none';
+            document.getElementById('percentage').textContent = '0%';
+            
+            photo1Loaded = false;
+            photo2Loaded = false;
+            checkBothPhotos();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
